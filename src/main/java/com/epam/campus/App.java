@@ -6,9 +6,10 @@ package com.epam.campus;
 public class App {
     public static void main(String[] args) {
         System.out.println("Hello World!");
-        INotification emailNotification = new IEmailNotification();
-        emailNotification.sendMessage("hello");
-        INotification smsNotification = new ISmsNotification();
-        smsNotification.sendMessage("hi");
+        NotificationFactory notificationFactory = new EmailNotificationFactory();
+        Formatter emailFormatter = notificationFactory.createFormatter();
+        Sender emailSender = notificationFactory.createSender();
+        String formattedMessage = emailFormatter.format("adfaf");
+        emailSender.send(formattedMessage);
     }
 }
