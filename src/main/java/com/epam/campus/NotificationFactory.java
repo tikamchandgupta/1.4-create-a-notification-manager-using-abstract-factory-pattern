@@ -4,4 +4,3 @@ interface NotificationFactory {
     Sender createSender();
     Formatter createFormatter();
 }
-
